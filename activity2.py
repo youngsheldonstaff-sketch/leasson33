@@ -1,0 +1,43 @@
+import pygame
+
+pygame.init()
+
+SCREEN_WIDTH , SCREEN_HIGHT = 400,500
+
+display_surface = pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HIGHT))
+
+pygame.display.set_caption("images")
+
+backgound_image = pygame.transform.scale(pygame.image.load("0199.png").convert(),(SCREEN_WIDTH,SCREEN_HIGHT))
+
+main_image = pygame.transform.scale(pygame.image.load("0200.png").convert_alpha(),(200,200))
+
+main_rect = main_image.get.rect(center = (SCREEN_WIDTH//2,SCREEN_HIGHT//2-30))
+
+
+text = pygame.font.Font(None,36).render("hello world", True
+                                        pygame.color("black"))
+
+text_rect = text.get_rect((center = (SCREEN_WIDTH//2,SCREEN_HIGHT // 2 + 110)))
+
+
+def gameloop():
+    clock = pygame.time.clock()
+    running = True
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.quit:
+                running = False
+        display_surface.blit(backgound_image,(0,0))
+        display_surface.blit(main_image,main_rect)
+        display_surface.blit(text,text_rect)
+
+        pygame.display.flip()
+
+        clock.tick(30)
+    pygame.quit()
+
+
+if __name__ == '__main__':
+    gameloop()
+    
